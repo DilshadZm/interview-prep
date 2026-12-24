@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>ReactJS &amp; .NET Core Interview Prep — Dilshad ZM</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f14;
+      --surface-dark: #121821;
+      --surface2-dark: #18202c;
+      --text-dark: #f1f5f9;
+      --muted-dark: #94a3b8;
+      --border-dark: #233042;
+      --accent-dark: #38bdf8;
+      --accent-soft-dark: rgba(56, 189, 248, 0.14);
+      --green-dark: #34d399;
+      --amber-dark: #fbbf24;
+
+      --bg-light: #f8fafc;
+      --surface-light: #ffffff;
+      --surface2-light: #f1f5f9;
+      --text-light: #0f172a;
+      --muted-light: #475569;
+      --border-light: #e2e8f0;
+      --accent-light: #0284c7;
+      --accent-soft-light: rgba(2, 132, 199, 0.1);
+      --green-light: #059669;
+      --amber-light: #b45309;
+
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface2: var(--surface2-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --border: var(--border-dark);
+      --accent: var(--accent-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --green: var(--green-dark);
+      --amber: var(--amber-dark);
+      color-scheme: dark light;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: var(--bg-light);
+        --surface: var(--surface-light);
+        --surface2: var(--surface2-light);
+        --text: var(--text-light);
+        --muted: var(--muted-light);
+        --border: var(--border-light);
+        --accent: var(--accent-light);
+        --accent-soft: var(--accent-soft-light);
+        --green: var(--green-light);
+        --amber: var(--amber-light);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface2: light-dark(var(--surface2-light), var(--surface2-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --green: light-dark(var(--green-light), var(--green-dark));
+        --amber: light-dark(var(--amber-light), var(--amber-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill:hover, .pill:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 5.5vw, 30px);
+      line-height: 1.2;
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .tip {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      scroll-margin-top: 64px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 15.5px;
+      color: var(--accent);
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 0 0 12px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface2);
+      padding: 2px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    pre {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 10px 0 14px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface2);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    details {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "▸";
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    details[open] > summary::before { content: "▾"; }
+    .ans {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .ans strong { color: var(--text); }
+
+    .quote {
+      border-left: 3px solid var(--green);
+      background: var(--surface2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-style: italic;
+      margin: 10px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--surface2);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+    .check-item input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Section shortcuts">
+    <div class="nav-scroll">
+      <a class="pill" href="#react">1. React &amp; Redux</a>
+      <a class="pill" href="#rtl">2. Jest &amp; RTL</a>
+      <a class="pill" href="#dotnet">3. .NET 8/10 &amp; JWT</a>
+      <a class="pill" href="#nunit">4. xUnit → NUnit</a>
+      <a class="pill" href="#azure">5. SQL, Docker &amp; Azure</a>
+      <a class="pill" href="#ai">6. AI SDLC &amp; Demos</a>
+      <a class="pill" href="#coding">7. Live Coding</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="kicker">Interview Prep · Mobile Study Sheet</div>
+      <h1>Full Stack Developer (ReactJS &amp; .NET Core)</h1>
+      <p class="meta">Atzean Technologies · ₹70,000/mo · 100% Remote Contract · 4+ Years</p>
+      <p class="tip"><strong>Answer Formula:</strong> Concept → How I used it in production → Tradeoff / edge case. Tap any question card below to quiz yourself.</p>
+    </div>
+
+    <!-- 1. REACT & REDUX -->
+    <section id="react">
+      <h2>1. ReactJS (16+), Hooks, Context API &amp; Redux</h2>
+
+      <details open>
+        <summary>React 16+ Hooks vs. Class Lifecycles</summary>
+        <div class="ans">
+          <code>useEffect</code> (with dependency array + cleanup function) replaces <code>componentDidMount</code>, <code>componentDidUpdate</code>, and <code>componentWillUnmount</code>. Pair <code>useMemo</code> / <code>useCallback</code> with <code>React.memo</code> to prevent avoidable child re-renders on expensive trees.
+        </div>
+      </details>
+
+      <details>
+        <summary>What is a Stale Closure in Hooks &amp; how do you fix it?</summary>
+        <div class="ans">
+          Occurs when <code>useEffect</code> or an async handler captures an old state value due to a missing dependency. <strong>Fixes:</strong> include dependencies properly, use functional state updates <code>setCount(prev =&gt; prev + 1)</code>, or store mutable latest values in <code>useRef</code>.
+        </div>
+      </details>
+
+      <details>
+        <summary>Context API vs. Redux — when do you choose each?</summary>
+        <div class="ans">
+          <strong>Context API:</strong> Best for low-frequency global state (auth user, theme, EN/AR locale). Every update re-renders all consumers.<br /><br />
+          <strong>Redux (Redux Toolkit):</strong> Best for complex, frequently updated state, normalized entity caches, async middleware (<code>createAsyncThunk</code>), predictable state transitions, and Redux DevTools debugging.
+        </div>
+      </details>
+
+      <details>
+        <summary>Walk through the Redux unidirectional data flow</summary>
+        <div class="ans">
+          <strong>UI dispatches Action → Middleware (Thunk / async API call) → Pure Reducer (Immer in RTK) → Store updates → <code>useSelector</code> re-renders only subscribed components.</strong> Reducers must be pure because React/Redux rely on shallow reference checks (<code>Object.is</code>).
+        </div>
+      </details>
+
+      <details>
+        <summary>How do you optimize Context API re-renders &amp; handle CSS/LESS?</summary>
+        <div class="ans">
+          Split state &amp; dispatch into separate contexts and wrap the provider value in <code>useMemo</code>. For <strong>LESS</strong>: variables (<code>@primary</code>), nesting, mixins, and partials compiled to CSS; pair with mobile-first Grid/Flexbox for pixel-perfect responsive layouts.
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. JEST & RTL -->
+    <section id="rtl">
+      <h2>2. Frontend Testing — Jest &amp; React Testing Library</h2>
+      <div class="quote">
+        "With React Testing Library, I test components the way a real user interacts with them — querying by accessible roles/labels (<code>getByRole</code>, <code>getByLabelText</code>) rather than internal state, and mocking only external boundaries like HTTP calls."
+      </div>
+
+      <ul>
+        <li><code>getBy...</code> — throws immediately if missing (element should already exist).</li>
+        <li><code>queryBy...</code> — returns <code>null</code> (use to assert an element is <strong>not</strong> rendered).</li>
+        <li><code>findBy...</code> — async Promise (use after API calls / state transitions).</li>
+        <li><strong><code>userEvent</code> &gt; <code>fireEvent</code>:</strong> simulates real focus, keydown, input, blur sequences.</li>
+        <li><strong>Redux/Context tests:</strong> use a <code>renderWithProviders(ui, { preloadedState })</code> helper creating a fresh store per test so tests never leak state.</li>
+      </ul>
+
+      <pre><code>test('submits login form and shows welcome message', async () =&gt; {
+  const user = userEvent.setup();
+  mockLoginApi.mockResolvedValueOnce({ token: 'jwt-123', user: 'Dilshad' });
+
+  render(&lt;LoginForm /&gt;);
+  await user.type(screen.getByLabelText(/email/i), 'test@example.com');
+  await user.click(screen.getByRole('button', { name: /sign in/i }));
+
+  expect(await screen.findByText(/welcome, dilshad/i)).toBeInTheDocument();
+});</code></pre>
+    </section>
+
+    <!-- 3. .NET CORE & MICROSERVICES -->
+    <section id="dotnet">
+      <h2>3. .NET Core 8 / 10, JWT/OAuth &amp; Microservices</h2>
+
+      <details open>
+        <summary>DI Lifetimes &amp; the Captive Dependency Pitfall</summary>
+        <div class="ans">
+          <strong>Transient:</strong> new instance per resolution.<br />
+          <strong>Scoped:</strong> one instance per HTTP request (<code>DbContext</code>, Unit of Work).<br />
+          <strong>Singleton:</strong> one instance for app lifetime (caches, <code>HttpClientFactory</code>).<br /><br />
+          <strong>Pitfall:</strong> Never inject a <code>Scoped</code> service (like <code>DbContext</code>) into a <code>Singleton</code> — it stays alive forever and causes concurrency bugs. Use <code>IServiceScopeFactory</code> instead.
+        </div>
+      </details>
+
+      <details>
+        <summary>ASP.NET Core Middleware Pipeline Order</summary>
+        <div class="ans">
+          <code>UseExceptionHandler</code> → <code>UseHttpsRedirection</code> → <code>UseCors</code> → <code>UseAuthentication</code> → <code>UseAuthorization</code> → <code>MapControllers</code>. Auth must come before Authorization; short-circuiting skips <code>await next()</code>.
+        </div>
+      </details>
+
+      <details>
+        <summary>JWT Authentication &amp; OAuth 2.0 (PKCE) Flow</summary>
+        <div class="ans">
+          <strong>JWT:</strong> <code>Header.Payload.Signature</code> (Base64Url signed with HS256/RS256 — <em>signed, not encrypted</em>, never store secrets in payload).<br /><br />
+          <strong>OAuth 2.0 + OIDC (MSAL / Azure AD):</strong> SPAs use <strong>Authorization Code Flow with PKCE</strong> → short-lived Access Token + rotated Refresh Token. Backend validates Issuer, Audience, Lifetime, and Signature via <code>AddJwtBearer()</code> and enforces RBAC / Policies (<code>[Authorize(Roles = "Admin,CEO")]</code>).
+        </div>
+      </details>
+
+      <details>
+        <summary>Microservices Architecture &amp; Design Patterns</summary>
+        <div class="ans">
+          <strong>Your real framing:</strong> Containerized Clean Architecture services separating <code>.NET 8/9</code> domain APIs from specialized <code>Python/FastAPI</code> AI/RAG microservices communicating over REST/WebSockets with independent Docker CI/CD.<br /><br />
+          <strong>Patterns to mention:</strong> Database-per-Service, Async Messaging (Azure Service Bus / RabbitMQ), Resilience with <strong>Polly</strong> (retries + exponential backoff + circuit breaker), <strong>Idempotency keys</strong> (for payments/ZATCA), CQRS/Mediator, Repository + Unit of Work, Strategy/Factory (your provider-agnostic AI model registry!).
+        </div>
+      </details>
+
+      <details>
+        <summary>.NET 8 / 9 / 10 Highlights to Mention</summary>
+        <div class="ans">
+          Primary constructors, <code>TimeProvider</code> (testable clocks), Keyed DI services, Frozen collections, built-in OpenAPI support (replacing Swashbuckle defaults in .NET 9/10), <code>HybridCache</code>, and EF Core compiled query / performance upgrades.
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. XUNIT -> NUNIT -->
+    <section id="nunit">
+      <h2>4. xUnit → NUnit Quick-Reference Cheat Sheet</h2>
+      <div class="quote">
+        "My primary production framework has been xUnit, and I have working knowledge of NUnit — AAA structure, assertions, parameterized tests, and Moq carry over directly."
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Concept</th><th>xUnit</th><th>NUnit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Test Class</td><td><em>(None needed)</em></td><td><code>[TestFixture]</code></td></tr>
+            <tr><td>Single Test</td><td><code>[Fact]</code></td><td><code>[Test]</code></td></tr>
+            <tr><td>Parameterized</td><td><code>[Theory]</code> + <code>[InlineData]</code></td><td><code>[TestCase(1, 2)]</code></td></tr>
+            <tr><td>Per-Test Setup</td><td>Constructor</td><td><code>[SetUp]</code></td></tr>
+            <tr><td>Per-Test Teardown</td><td><code>IDisposable.Dispose()</code></td><td><code>[TearDown]</code></td></tr>
+            <tr><td>One-Time Setup</td><td><code>IClassFixture&lt;T&gt;</code></td><td><code>[OneTimeSetUp]</code></td></tr>
+            <tr><td>Assertions</td><td><code>Assert.Equal(a, b)</code></td><td><code>Assert.That(b, Is.EqualTo(a))</code></td></tr>
+            <tr><td>Async Exception</td><td><code>await Assert.ThrowsAsync&lt;T&gt;</code></td><td><code>Assert.ThrowsAsync&lt;T&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. SQL, DOCKER & AZURE -->
+    <section id="azure">
+      <h2>5. SQL Server, Docker &amp; Azure Services</h2>
+
+      <details open>
+        <summary>SQL Server Performance &amp; EF Core Optimization</summary>
+        <div class="ans">
+          <strong>Clustered vs. Non-Clustered:</strong> 1 clustered index per table (physical row order, usually PK); multiple non-clustered indexes with <code>INCLUDE</code> covering columns to avoid Key Lookups.<br /><br />
+          <strong>Fixing slow queries:</strong> Inspect Execution Plan (eliminate Table Scans / implicit conversions), avoid functions on indexed columns in <code>WHERE</code> (use date ranges instead of <code>YEAR(CreatedAt)</code>).<br /><br />
+          <strong>EF Core:</strong> <code>.AsNoTracking()</code> for reads, project only needed columns with <code>.Select()</code>, solve N+1 via <code>.Include()</code> / <code>.AsSplitQuery()</code>, wrap multi-step writes in <code>IDbContextTransaction</code>.
+        </div>
+      </details>
+
+      <details>
+        <summary>Docker Multi-Stage Builds</summary>
+        <div class="ans">
+          Use <code>sdk:8.0</code> in stage 1 to restore/build/publish, copy artifacts into lean <code>aspnet:8.0</code> runtime image in stage 2, run as non-root user, add <code>.dockerignore</code>, and expose <code>/health</code> probes for Azure Containers.
+        </div>
+      </details>
+
+      <details>
+        <summary>Azure Stack (AI Search, Containers, Blob, Key Vault)</summary>
+        <div class="ans">
+          <ul>
+            <li><strong>Azure AI Search:</strong> Hybrid retrieval (vector + BM25 + semantic ranker) with metadata filters for RBAC-scoped doc search (you shipped this!).</li>
+            <li><strong>Azure Key Vault:</strong> Store DB strings, JWT keys &amp; OpenAI keys — access via <strong>Managed Identity</strong> (<code>DefaultAzureCredential</code>), zero secrets in Git.</li>
+            <li><strong>Azure Blob Storage:</strong> Private containers + short-lived <strong>SAS tokens</strong> for secure uploads/downloads.</li>
+            <li><strong>Azure Containers (ACR / Container Apps):</strong> CI/CD builds image → pushes to ACR → zero-downtime deployment with health checks.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 6. AI SDLC & CLIENT DEMOS -->
+    <section id="ai">
+      <h2>6. Playwright, Agentic SDLC &amp; Client Demos</h2>
+      <ul>
+        <li><strong>Playwright:</strong> Auto-waiting E2E browser tests, network mocking (<code>page.route</code>), trace viewer, great for guarding login/RBAC/critical flows in CI.</li>
+        <li><strong>Agentic SDLC (Claude / OpenAI):</strong> Use AI to scaffold boilerplate, draft edge-case tests, review PRs for N+1/security bugs, and accelerate specs — <strong>always gated by human code review, unit/E2E tests, and CI evals</strong>.</li>
+        <li><strong>Client Demos &amp; Ownership:</strong> Share concrete proof — running sprint demos directly with remote European (Slovenia/Germany) and Saudi stakeholders for your <strong>AMZS DMS</strong>, <strong>ITB Tender CRM</strong>, <strong>MediaAI</strong>, and <strong>PetroHub POS</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- 7. LIVE CODING CHECKLIST -->
+    <section id="coding">
+      <h2>7. Quick Pre-Interview Rehearsal Checklist</h2>
+      <label class="check-item"><input type="checkbox" /> <span><strong>React Live Coding:</strong> Searchable debounced list with loading/error states + Redux or Context filter toggle.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>.NET Core Live Coding:</strong> Controller + Service with <code>[Authorize]</code>, async EF Core <code>.AsNoTracking()</code>, pagination (<code>Skip/Take</code>), and Moq unit test.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>SQL Query:</strong> Deduplicate or find 2nd highest salary using <code>ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)</code>.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>5-Min System Design:</strong> PDF upload via Azure Blob SAS URL → .NET 8 API saves SQL metadata → worker chunks &amp; embeds via Azure OpenAI → indexes into Azure AI Search with RBAC tags → streams answer to React.</span></label>
+    </section>
+  </main>
+</body>
+</html>
